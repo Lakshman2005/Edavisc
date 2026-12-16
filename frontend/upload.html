@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload · Edasvic</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232563eb%22/><text x=%223%22 y=%2212%22 font-size=%2211%22 fill=%22white%22>EV</text></svg>">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><h2>Edasvic</h2></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="upload.html" class="nav-link">Upload Data</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <section class="upload" style="padding-top:120px">
+        <div class="container">
+            <h2 class="section-title">Upload & Verify Data</h2>
+            <div class="upload-container">
+                <div class="upload-area">
+                    <div class="upload-zone" id="uploadZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drop files here or click to upload</h3>
+                        <p>Support for CSV, JSON, TXT, and PDF files</p>
+                        <input type="file" id="fileInput" multiple accept=".csv,.json,.txt,.pdf">
+                    </div>
+                    <div class="upload-options">
+                        <div class="option-group">
+                            <label for="verificationLevel">Verification Level:</label>
+                            <select id="verificationLevel">
+                                <option value="standard">Standard (Fast)</option>
+                                <option value="thorough">Thorough (Secure)</option>
+                                <option value="maximum">Maximum (Ultra-Secure)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="chunkSize">Chunk Size:</label>
+                            <select id="chunkSize">
+                                <option value="small">Small (1KB)</option>
+                                <option value="medium" selected>Medium (10KB)</option>
+                                <option value="large">Large (100KB)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="autoVerify">Auto-Verify:</label>
+                            <input type="checkbox" id="autoVerify" checked>
+                        </div>
+                        <div class="dashboard-actions">
+                            <button id="btnSelectFiles" class="btn btn-primary" type="button"><i class="fas fa-folder-open"></i> Select Files</button>
+                            <button id="btnVerifyAll" class="btn btn-secondary" type="button"><i class="fas fa-shield-alt"></i> Verify All</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="file-list">
+                    <h3>Uploaded Files</h3>
+                    <div id="fileList" class="file-list-container"><div class="no-files">No files uploaded yet</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 Edasvic Project.</p></div></div></footer>
+    <script src="assets/js/edasvic-core.js"></script>
+    <script src="assets/js/dynamic-system.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+

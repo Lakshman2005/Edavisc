@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edasvic - Dynamic Data Integrity Verification Platform</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232563eb%22/><text x=%223%22 y=%2212%22 font-size=%2211%22 fill=%22white%22>EV</text></svg>">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Edasvic</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="upload.html" class="nav-link">Upload Data</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Edasvic</h1>
+                <p class="hero-subtitle">Dynamic Data Integrity Verification Platform</p>
+                <p class="hero-description">
+                    A production-ready system that provides real-time data integrity verification for cloud storage, 
+                    industrial IoT, and enterprise applications using advanced cryptographic techniques.
+                </p>
+                <div class="hero-buttons">
+                    <a href="dashboard.html" class="btn btn-primary">View Dashboard</a>
+                    <a href="upload.html" class="btn btn-secondary">Upload Data</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="crypto-animation">
+                    <div class="data-block" data-delay="0"></div>
+                    <div class="data-block" data-delay="1"></div>
+                    <div class="data-block" data-delay="2"></div>
+                    <div class="data-block" data-delay="3"></div>
+                    <div class="accumulator"></div>
+                    <div class="verification"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Data Integrity</h3>
+                    <p>Ensures data stored in cloud remains uncorrupted and authentic</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>High Efficiency</h3>
+                    <p>Minimal computational overhead with 74% better performance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Dynamic Updates</h3>
+                    <p>Supports data modification, insertion, and deletion operations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Cryptographic Security</h3>
+                    <p>Based on t-SDH assumption and random oracle model</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Edasvic</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Problem Statement</h3>
+                    <p>
+                        Industrial Internet Platforms (IIP) store massive amounts of data in cloud storage. 
+                        However, cloud storage vulnerabilities can lead to data corruption, demanding efficient 
+                        verification of data integrity without overburdening resource-constrained edge devices.
+                    </p>
+                    
+                    <h3>Our Solution</h3>
+                    <p>
+                        Edasvic introduces an efficient and dynamic storage verification scheme that uses:
+                    </p>
+                    <ul>
+                        <li><strong>Polynomial Commitment:</strong> For building efficient homomorphic authenticators</li>
+                        <li><strong>Bilinear Map Accumulator:</strong> For accumulating authenticators with single value</li>
+                        <li><strong>Dynamic Support:</strong> Enables data updates while maintaining verification capability</li>
+                    </ul>
+
+                    <h3>Technical Innovation</h3>
+                    <p>
+                        The scheme combines polynomial commitments with bilinear map accumulators to create 
+                        a lightweight verification system that minimizes computational overhead on fog nodes 
+                        while providing strong security guarantees.
+                    </p>
+                </div>
+                <div class="about-diagram">
+                    <div class="algorithm-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Key Generation</h4>
+                                <p>Generate secret keys and public parameters</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Data Storage</h4>
+                                <p>Create polynomial commitments and authenticators</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Verification</h4>
+                                <p>Challenge-response protocol for integrity check</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Data Integrity Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>System Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalFiles">0</div>
+                            <div class="stat-label">Total Files</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="verifiedFiles">0</div>
+                            <div class="stat-label">Verified Files</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="corruptedFiles">0</div>
+                            <div class="stat-label">Corrupted Files</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="systemHealth">100%</div>
+                            <div class="stat-label">System Health</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Recent Activity</h3>
+                    <div id="activityLog" class="activity-log">
+                        <div class="activity-item">
+                            <i class="fas fa-upload"></i>
+                            <span>System initialized and ready</span>
+                            <span class="activity-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Performance Metrics</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Avg Verification Time:</span>
+                            <span id="avgVerifyTime" class="metric-value">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Total Data Processed:</span>
+                            <span id="totalDataSize" class="metric-value">0 MB</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Success Rate:</span>
+                            <span id="successRate" class="metric-value">100%</span>
+                        </div>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button onclick="dynamicSystem.exportReport()" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                        <button onclick="dynamicSystem.clearAllData()" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="upload">
+        <div class="container">
+            <h2 class="section-title">Upload & Verify Data</h2>
+            <div class="upload-container">
+                <div class="upload-area">
+                    <div class="upload-zone" id="uploadZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drop files here or click to upload</h3>
+                        <p>Support for CSV, JSON, TXT, and PDF files</p>
+                        <input type="file" id="fileInput" multiple accept=".csv,.json,.txt,.pdf">
+                    </div>
+                    <div class="upload-options">
+                        <div class="option-group">
+                            <label for="verificationLevel">Verification Level:</label>
+                            <select id="verificationLevel">
+                                <option value="standard">Standard (Fast)</option>
+                                <option value="thorough">Thorough (Secure)</option>
+                                <option value="maximum">Maximum (Ultra-Secure)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="chunkSize">Chunk Size:</label>
+                            <select id="chunkSize">
+                                <option value="small">Small (1KB)</option>
+                                <option value="medium" selected>Medium (10KB)</option>
+                                <option value="large">Large (100KB)</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label for="autoVerify">Auto-Verify:</label>
+                            <input type="checkbox" id="autoVerify" checked>
+                        </div>
+                        <div class="dashboard-actions">
+                            <button id="btnSelectFiles" class="btn btn-primary" type="button">
+                                <i class="fas fa-folder-open"></i> Select Files
+                            </button>
+                            <button id="btnVerifyAll" class="btn btn-secondary" type="button">
+                                <i class="fas fa-shield-alt"></i> Verify All
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="file-list">
+                    <h3>Uploaded Files</h3>
+                    <div id="fileList" class="file-list-container">
+                        <div class="no-files">No files uploaded yet</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact & Documentation</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Project Information</h3>
+                    <div class="info-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h4>Final Year Project</h4>
+                            <p>Computer Science & Engineering</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <h4>Technology Stack</h4>
+                            <p>JavaScript, Web Crypto API, HTML5, CSS3</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h4>Security Focus</h4>
+                            <p>Cryptographic Data Integrity Verification</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Get in Touch</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Edasvic</h3>
+                    <p>Efficient and Dynamic Storage Verification for Cloud Storage</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="upload.html">Upload</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Research</h4>
+                    <ul>
+                        <li><a href="BQIMF_Manuscript%20(1).pdf" target="_blank" rel="noopener">Paper (Uploaded PDF)</a></li>
+                        <li><a href="#">GitHub</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Edasvic Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/edasvic-core.js"></script>
+    <script src="assets/js/dynamic-system.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "name": "edasvic-demo",
+  "version": "1.0.0",
+  "description": "Efficient and Dynamic Storage Verification for Cloud Storage - Final Year Project Demo",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000 -d frontend",
+    "serve": "npx http-server ./frontend -p 8000 -o",
+    "dev": "npx live-server ./frontend --port=8000"
+  },
+  "keywords": [
+    "cryptography",
+    "data-integrity",
+    "cloud-storage",
+    "polynomial-commitment",
+    "bilinear-accumulator",
+    "verification",
+    "final-year-project",
+    "edasvic"
+  ],
+  "author": "Final Year Project Student",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/edasvic-demo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/edasvic-demo/issues"
+  },
+  "homepage": "https://github.com/yourusername/edasvic-demo#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

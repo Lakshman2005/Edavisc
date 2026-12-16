@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About · Edasvic</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><rect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%232563eb%22/><text x=%223%22 y=%2212%22 font-size=%2211%22 fill=%22white%22>EV</text></svg>">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><h2>Edasvic</h2></div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li class="nav-item"><a href="upload.html" class="nav-link">Upload Data</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
+        </div>
+    </nav>
+
+    <section class="about" style="padding-top:120px">
+        <div class="container">
+            <h2 class="section-title">About Edasvic</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Problem Statement</h3>
+                    <p>Cloud-stored industrial data can be corrupted or tampered. We need efficient verification without downloading everything.</p>
+                    <h3>Our Solution</h3>
+                    <ul>
+                        <li><strong>Polynomial Commitment</strong> to build homomorphic authenticators.</li>
+                        <li><strong>Bilinear Accumulator</strong> to compress all authenticators into a single value.</li>
+                        <li><strong>Dynamic Support</strong> for modify/insert/delete with integrity preserved.</li>
+                    </ul>
+                    <h3>Workflow</h3>
+                    <p>Keys → Store (authenticators, accumulator) → Challenge → Proof → Verify.</p>
+                </div>
+                <div class="about-diagram">
+                    <div class="algorithm-flow">
+                        <div class="flow-step"><div class="step-number">1</div><div class="step-content"><h4>Key Generation</h4><p>Generate secret/public params.</p></div></div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step"><div class="step-number">2</div><div class="step-content"><h4>Store</h4><p>Create commitments & authenticators.</p></div></div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step"><div class="step-number">3</div><div class="step-content"><h4>Verify</h4><p>Challenge–response check.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2025 Edasvic Project.</p></div></div></footer>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+

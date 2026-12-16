@@ -1,0 +1,128 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% Packages
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Custom Colors
+\definecolor{primary}{RGB}{99, 102, 241}
+\definecolor{secondary}{RGB}{236, 72, 153}
+
+% Code Style
+\lstset{
+    basicstyle=\ttfamily\tiny,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red}
+}
+
+% Title Info
+\title[Edasvic Presentation]{EDASVIC: Efficient and Dynamic Storage Verification for Clouds of IIP}
+\subtitle{Final Year Capstone Project}
+\author[M. Swarna Latha et al.]{
+    Munthala Swarna Latha (21102A05011) \\
+    P. Kumara Sai Krishna Swamy (21102A05012) \\
+    Pakala Kiranmai (21102A05013) \\
+    Nallagorla Ankamma Rao (21102A05014)
+}
+\institute[MBU]{Department of Computer Science and Engineering \\ Mohan Babu University}
+\date{\today}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Slide 2: Project Overview
+\begin{frame}{Project Overview}
+    \begin{itemize}
+        \item \textbf{Problem}: Data integrity in cloud-based Industrial Internet Platforms (IIP).
+        \item \textbf{Solution}: Edasvic - A cryptographic scheme for efficient verification.
+        \item \textbf{Key Advantages}:
+        \begin{itemize}
+            \item 74\% performance improvement over traditional methods.
+            \item Supports dynamic updates (Insert, Delete, Update).
+            \item Constant proof size regardless of file size.
+            \item High verification probability (99.99\%).
+        \end{itemize}
+        \item \textbf{Mathematics}: Uses Polynomial Commitments and Bilinear Map Accumulators.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Project Structure (Folders)
+\begin{frame}{Project Structure: File \& Folder Mapping}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Core Files:}
+            \begin{itemize}
+                \item \texttt{index.html}: Landing page and demo entry.
+                \item \texttt{dashboard.html}: Auditor visualization.
+                \item \texttt{edasvic-core.js}: Cryptographic algorithms.
+                \item \texttt{dynamic-system.js}: Logic for data updates.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \textbf{Supporting Assets:}
+            \begin{itemize}
+                \item \texttt{assets/css/}: UI styling and animations.
+                \item \texttt{*.py}: Automation for report generation.
+                \item \texttt{*.tex}: LaTeX source for the 79-page report.
+                \item \texttt{package.json}: Project metadata and scripts.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% Slide 4: System Workflow
+\begin{frame}{System Workflow (Step-by-Step)}
+    \begin{enumerate}
+        \item \textbf{Key Generation (KeyGen)}: Generate public parameters and secret keys for the owner and auditor.
+        \item \textbf{Storage Phase (Store)}: Data is chunked, committed using polynomials, and authenticators are generated.
+        \item \textbf{Challenge Phase (Audit)}: Verifier sends a random challenge set to the cloud.
+        \item \textbf{Proof Generation (ProofGen)}: Cloud generates a cryptographic proof using the requested chunks.
+        \item \textbf{Verification (ProofVeri)}: Proof is validated using bilinear pairings.
+    \end{enumerate}
+\end{frame}
+
+% Slide 5: How to Run the Project
+\begin{frame}[fragile]{How to Run Locally}
+    \textbf{1. Prerequisites:}
+    Ensure Python 3 or Node.js is installed.
+
+    \textbf{2. Start Local Server:}
+    Open terminal in project directory and run:
+    \begin{lstlisting}[language=bash]
+    python -m http.server 8000
+    \end{lstlisting}
+
+    \textbf{3. Access Application:}
+    Open browser to \texttt{http://localhost:8000}
+
+    \textbf{4. Generate Report (LaTeX):}
+    \begin{lstlisting}[language=bash]
+    python compile_report.py
+    \end{lstlisting}
+\end{frame}
+
+% Slide 6: Conclusion
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Edasvic provides a \textbf{robust and scalable} solution for trustless cloud storage.
+        \item Optimized for \textbf{resource-constrained} industrial environments.
+        \item Effectively bridges the gap between high security and low computational overhead.
+    \end{itemize}
+    \vfill
+    \centering
+    \Huge \textbf{Thank You!} \\
+    \large \textit{Any Questions?}
+\end{frame}
+
+\end{document}

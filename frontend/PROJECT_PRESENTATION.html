@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edasvic Project Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 40%);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            background: transparent;
+        }
+
+        .glass-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            padding: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .title-slide h1 {
+            font-size: 4rem;
+            background: linear-gradient(to right, #818cf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .title-slide h2 {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .team-member {
+            background: var(--glass);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .team-member .name { font-weight: 600; color: #fff; }
+        .team-member .id { font-size: 0.9rem; color: var(--text-dim); }
+
+        .slide-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .folder-structure {
+            background: #000;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: #a5b4fc;
+            line-height: 1.6;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .file-explanation {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .file-item {
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: 0.75rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .file-item h4 { color: var(--primary); margin-bottom: 0.25rem; }
+        .file-item p { font-size: 0.9rem; color: var(--text-dim); }
+
+        .run-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .code-block {
+            background: #1e293b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            color: #38bdf8;
+            font-family: monospace;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">Slide 1 / 6</div>
+
+    <div class="presentation-container" id="container">
+        <!-- SLIDE 1: TITLE -->
+        <section class="slide title-slide">
+            <div class="glass-panel">
+                <img src="mbu_logo.png" alt="MBU Logo" style="width: 120px; margin-bottom: 2rem; display: block; margin-left: auto; margin-right: auto;">
+                <h1>EDASVIC</h1>
+                <h2>Efficient and Dynamic Storage Verification for Clouds of IIP</h2>
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <p style="color: var(--text); font-weight: 500;">Final Year Capstone Project</p>
+                    <p style="color: var(--text-dim);">Department of Computer Science and Engineering</p>
+                </div>
+                <div style="display: flex; justify-content: center;">
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <span class="name">Munthala Swarna Latha</span>
+                            <span class="id">21102A05011</span>
+                        </div>
+                        <div class="team-member">
+                            <span class="name">P. Kumara Sai Krishna Swamy</span>
+                            <span class="id">21102A05012</span>
+                        </div>
+                        <div class="team-member">
+                            <span class="name">Pakala Kiranmai</span>
+                            <span class="id">21102A05013</span>
+                        </div>
+                        <div class="team-member">
+                            <span class="name">Nallagorla Ankamma Rao</span>
+                            <span class="id">21102A05014</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: OVERVIEW -->
+        <section class="slide">
+            <div class="glass-panel">
+                <h2 class="slide-title">Project Overview</h2>
+                <div class="content-grid">
+                    <div>
+                        <p style="line-height: 1.8; margin-bottom: 1.5rem;">
+                            Edasvic addresses the critical challenge of <strong>Data Integrity</strong> in cloud-based Industrial Internet Platforms (IIP). 
+                        </p>
+                        <p style="line-height: 1.8; color: var(--text-dim);">
+                            As industries move massive amounts of sensor data to the cloud, verifying that the data remains uncorrupted without downloading it is vital. Edasvic uses advanced cryptography to achieve this efficiently.
+                        </p>
+                        <ul style="margin-top: 2rem; list-style: none;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                                <span style="color: var(--primary);">✔</span> 74% Performance Improvement
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                                <span style="color: var(--primary);">✔</span> Dynamic Data Updates (Insert/Delete)
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                                <span style="color: var(--primary);">✔</span> Constant proof size regardless of file size
+                            </li>
+                        </ul>
+                    </div>
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <div style="background: var(--glass); padding: 2rem; border-radius: 2rem; border: 1px solid var(--border); width: 100%;">
+                            <h4 style="margin-bottom: 1rem; text-align: center;">Core Cryptography</h4>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="background: var(--bg); padding: 1rem; border-radius: 0.5rem; text-align: center;">Polynomial Commitments</div>
+                                <div style="text-align: center; color: var(--primary);">+</div>
+                                <div style="background: var(--bg); padding: 1rem; border-radius: 0.5rem; text-align: center;">Bilinear Map Accumulators</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: FOLDER STRUCTURE -->
+        <section class="slide">
+            <div class="glass-panel">
+                <h2 class="slide-title">File & Folder Architecture</h2>
+                <div class="content-grid" style="grid-template-columns: 1fr 1.5fr;">
+                    <div class="folder-structure">
+                        Edasvic/<br>
+                        ├── index.html <span style="color: #64748b;"># Landing Page</span><br>
+                        ├── dashboard.html <span style="color: #64748b;"># Audit View</span><br>
+                        ├── assets/<br>
+                        │   ├── css/<br>
+                        │   │   └── styles.css <span style="color: #64748b;"># Design System</span><br>
+                        │   └── js/<br>
+                        │       ├── edasvic-core.js <span style="color: #64748b;"># Cryptography</span><br>
+                        │       ├── script.js <span style="color: #64748b;"># Main Logic</span><br>
+                        │       └── dynamic-system.js <span style="color: #64748b;"># Updates</span><br>
+                        ├── *.py <span style="color: #64748b;"># Automation & Report Gen</span><br>
+                        ├── *.tex <span style="color: #64748b;"># LaTeX Report Source</span><br>
+                        └── package.json <span style="color: #64748b;"># Dependencies</span>
+                    </div>
+                    <div class="file-explanation">
+                        <div class="file-item">
+                            <h4>edasvic-core.js</h4>
+                            <p>The cryptographic heart. Implements KeyGen, Store, Challenge, ProofGen, and ProofVeri algorithms.</p>
+                        </div>
+                        <div class="file-item">
+                            <h4>dynamic-system.js</h4>
+                            <p>Handles dynamic data operations: inserting new blocks, deleting records, and updating existing data while maintaining integrity proofs.</p>
+                        </div>
+                        <div class="file-item">
+                            <h4>Automation Scripts (*.py)</h4>
+                            <p>Automates the generation of the 79-page project report and compiles the LaTeX documentation into PDF.</p>
+                        </div>
+                        <div class="file-item">
+                            <h4>Demo Pages (*.html)</h4>
+                            <p>Interactive web interface providing real-time visualization of the verification process and performance metrics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: HOW IT WORKS -->
+        <section class="slide">
+            <div class="glass-panel">
+                <h2 class="slide-title">System Workflow</h2>
+                <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+                    <div class="stat-card" style="width: 23%;">
+                        <div class="stat-label">Step 1</div>
+                        <div style="font-size: 1.2rem; margin: 1rem 0; font-weight: 600;">KeyGen</div>
+                        <p style="font-size: 0.8rem; color: var(--text-dim);">Generate public parameters and secret keys.</p>
+                    </div>
+                    <div class="stat-card" style="width: 23%;">
+                        <div class="stat-label">Step 2</div>
+                        <div style="font-size: 1.2rem; margin: 1rem 0; font-weight: 600;">Store</div>
+                        <p style="font-size: 0.8rem; color: var(--text-dim);">Commit data chunks and generate authenticators.</p>
+                    </div>
+                    <div class="stat-card" style="width: 23%;">
+                        <div class="stat-label">Step 3</div>
+                        <div style="font-size: 1.2rem; margin: 1rem 0; font-weight: 600;">Audit</div>
+                        <p style="font-size: 0.8rem; color: var(--text-dim);">Verifier sends random challenges to the cloud.</p>
+                    </div>
+                    <div class="stat-card" style="width: 23%;">
+                        <div class="stat-label">Step 4</div>
+                        <div style="font-size: 1.2rem; margin: 1rem 0; font-weight: 600;">Verify</div>
+                        <p style="font-size: 0.8rem; color: var(--text-dim);">Validate proofs against commitments.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 3rem; background: var(--glass); padding: 1.5rem; border-radius: 1rem; border: 1px dashed var(--border);">
+                    <p style="text-align: center; color: var(--primary); font-weight: 600;">Efficiency: Verification probability reaches 99.99% with only 300 challenged blocks.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: HOW TO RUN -->
+        <section class="slide">
+            <div class="glass-panel">
+                <h2 class="slide-title">Running the Project</h2>
+                <div class="run-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h4>Prerequisites</h4>
+                            <p style="color: var(--text-dim);">Ensure you have <strong>Python 3.x</strong> or <strong>Node.js</strong> installed on your system.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h4>Start Local Server (Recommended)</h4>
+                            <p style="color: var(--text-dim);">Open terminal in the project folder and run:</p>
+                            <div class="code-block">python -m http.server 8000</div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div>
+                            <h4>Access the App</h4>
+                            <p style="color: var(--text-dim);">Open your browser and navigate to:</p>
+                            <div class="code-block">http://localhost:8000</div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div>
+                            <h4>Compile Report (Optional)</h4>
+                            <p style="color: var(--text-dim);">To generate the LaTeX PDF, run:</p>
+                            <div class="code-block">python compile_report.py</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: CONCLUSION -->
+        <section class="slide">
+            <div class="glass-panel" style="text-align: center;">
+                <h2 class="slide-title">Conclusion</h2>
+                <p style="font-size: 1.5rem; line-height: 1.6; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    Edasvic provides a robust, scalable, and highly efficient solution for <strong>trustless storage verification</strong> in modern industrial clouds.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 3rem;">
+                    <div class="stat-card" style="width: 250px;">
+                        <div class="stat-value">74%</div>
+                        <div class="stat-label">Faster Updates</div>
+                    </div>
+                    <div class="stat-card" style="width: 250px;">
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">Detection Rate</div>
+                    </div>
+                </div>
+                <div style="margin-top: 4rem;">
+                    <h3 style="color: #fff;">Thank You!</h3>
+                    <p style="color: var(--text-dim); margin-top: 0.5rem;">Questions?</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="prevBtn">←</button>
+        <button class="control-btn" id="nextBtn">→</button>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const progressBar = document.getElementById('progressBar');
+        const slideCounter = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function updateSlide() {
+            container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            slideCounter.innerText = `Slide ${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+
+        // Initialize progress bar
+        updateSlide();
+    </script>
+</body>
+</html>
